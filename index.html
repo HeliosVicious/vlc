@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Открыть в VLC</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-content: center; gap: 20px; text-align: center;
+    background: #18181b; color: #efeff1; font: 18px/1.5 "Segoe UI", system-ui, sans-serif; }
+  a { justify-self: center; padding: 12px 28px; border-radius: 8px; background: #9147ff; color: #fff;
+    font-weight: 600; text-decoration: none; }
+  a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  p { margin: 0; padding: 0 20px; }
+</style>
+</head>
+<body>
+<p id="text">В ссылке нет номера записи.</p>
+<a id="open" hidden>Открыть в VLC</a>
+<script>
+  // Часть адреса после # браузер на сайт не отправляет, её видит только эта страница
+  const id = location.hash.slice(1);
+  if (/^\w{1,25}_\d{4}-\d\d-\d\d_\d\d-\d\d$/.test(id)) {
+    const link = document.getElementById("open");
+    link.href = "streamarchive:" + id;
+    link.hidden = false;
+    document.getElementById("text").textContent =
+      "Разрешите браузеру открыть программу. Если он не спросил, нажмите кнопку.";
+    addEventListener("load", () => setTimeout(() => { location.href = link.href; }, 100));
+  }
+</script>
+</body>
+</html>

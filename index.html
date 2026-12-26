@@ -26,9 +26,19 @@
     const link = document.getElementById("open");
     link.href = "streamarchive:" + id;
     link.hidden = false;
-    document.getElementById("text").textContent =
-      "Разрешите браузеру открыть программу. Если он не спросил, нажмите кнопку.";
-    addEventListener("load", () => setTimeout(() => { location.href = link.href; }, 100));
+    const text = document.getElementById("text");
+    text.textContent = "Разрешите браузеру открыть программу. Если он не спросил, нажмите кнопку.";
+    let timer;
+    const closeSoon = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        window.close();
+        // Не каждый браузер разрешает странице закрыть себя
+        setTimeout(() => { text.textContent = "Эту вкладку можно закрыть."; }, 500);
+      }, 5000);
+    };
+    link.addEventListener("click", closeSoon);
+    addEventListener("load", () => setTimeout(() => { location.href = link.href; closeSoon(); }, 100));
   }
 </script>
 </body>
